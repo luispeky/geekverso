@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-display: "Segoe UI", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #06060d;
+  color: #e8e6f5;
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #8b45ff;
+  color: #fff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #06060d;
+}
+::-webkit-scrollbar-thumb {
+  background: #5a13b4;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8b45ff;
+}
+
+@layer components {
+  .container-wide {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  .texto-degrade {
+    @apply bg-gradient-to-r from-plasma-300 via-magenta-300 to-ciano-300 bg-clip-text text-transparent;
+  }
+  .card-vidro {
+    @apply rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-sm;
+  }
+}
+
+/* Campo de estrelas / nebulosa para os fundos */
+.bg-nebulosa {
+  background-image: radial-gradient(circle at 15% 15%, rgba(139, 69, 255, 0.18), transparent 45%),
+    radial-gradient(circle at 85% 25%, rgba(34, 211, 238, 0.14), transparent 45%),
+    radial-gradient(circle at 50% 95%, rgba(214, 51, 245, 0.14), transparent 50%);
+}
+
+/* Grade "holográfica" sutil */
+.bg-grade {
+  background-image: linear-gradient(rgba(139, 69, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 69, 255, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
